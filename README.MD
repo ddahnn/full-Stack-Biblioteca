@@ -10,9 +10,16 @@ O projeto tem como objetivo digitalizar o controle de livros, clientes, emprést
 Os dados são manipulados em memória, sem utilização de banco de dados externo.
 
 🚀 Funcionalidades
+
 Cadastro de livros: registro e gerenciamento dos livros disponíveis na biblioteca.
+
 Cadastro de clientes: registro dos clientes que podem realizar empréstimos.
+
+ranking dos mais emprestados
+multa por atraso
+
 Empréstimo de livros:
+
 Cada cliente pode realizar o empréstimo de até 3 livros simultaneamente.
 Só é permitido emprestar livros disponíveis.
 Geração automática da data prevista para devolução.
