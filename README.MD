@@ -39,18 +39,22 @@ Livro indisponível: verifica se o sistema impede o empréstimo de um livro que 
 Pré-requisitos
 Python 3.12 instalado.
 Git instalado.
+
 1. Clone o repositório
 
 bash
 git clone https://github.com/ddahnn/full-Stack-Biblioteca
+
 2. Acesse a pasta do projeto
 
 bash
 cd full-stack-biblioteca
+
 3. Crie um ambiente virtual
 
 bash
 python -m venv venv
+
 4. Ative o ambiente virtual
 Windows:
 
@@ -58,16 +62,20 @@ Windows:
 powershell
 venv\Scripts\activate
 
+
 5. Instale as dependências
 
 bash
 pip install -r requirements.txt
+
 6. Execute o projeto
 
 bash
 python manage.py runserver
+
 7. Acesse a aplicação
 Abra o navegador e acesse:
+
 
 
 text
