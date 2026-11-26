@@ -1,8 +1,7 @@
-criadores: Daniel - ddahnn@gmail.com,  Eduardo Will - eduardowill70@gmail.com
+Criadores: Daniel - <ddahnn@gmail.com> & Eduardo Will - <eduardowill70@gmail.com>
 
 
-
-📚 CRUD Biblioteca - Django
+CRUD Biblioteca - Django
 Sistema de gerenciamento de biblioteca desenvolvido com Python e Django, como parte da disciplina de Programação Web.
 
 O projeto tem como objetivo digitalizar o controle de livros, clientes, empréstimos e devoluções, substituindo o processo manual realizado em papel por uma aplicação web simples e intuitiva.
@@ -16,9 +15,12 @@ Cadastro de livros: registro e gerenciamento dos livros disponíveis na bibliote
 Cadastro de clientes: registro dos clientes que podem realizar empréstimos.
 
 ranking dos mais emprestados
+
 multa por atraso
 
 Empréstimo de livros:
+
+quando pesquisar o livro deve vir todas as informações, titulo, isnb, autor, editora, ano da edição e disponivel.
 
 Cada cliente pode realizar o empréstimo de até 3 livros simultaneamente.
 Só é permitido emprestar livros disponíveis.
