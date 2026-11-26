@@ -42,11 +42,11 @@ Git instalado.
 1. Clone o repositório
 
 bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/ddahnn/full-Stack-Biblioteca
 2. Acesse a pasta do projeto
 
 bash
-cd NOME_DO_PROJETO
+cd full-stack-biblioteca
 3. Crie um ambiente virtual
 
 bash
@@ -57,11 +57,7 @@ Windows:
 
 powershell
 venv\Scripts\activate
-Linux / macOS:
 
-
-bash
-source venv/bin/activate
 5. Instale as dependências
 
 bash
