@@ -25,3 +25,5 @@ app.include_router(cliente_routes.router)
 app.include_router(autor_routes.router)
 app.include_router(livro_routes.router)
 app.include_router(emprestimo_routes.router)
+
+#atualizações ao codigo data 02/12
