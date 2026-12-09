@@ -1,4 +1,4 @@
-from pydantic import BaseModel # type: ignore
+from pydantic import BaseModel, Field # type: ignore
 from typing import Optional
 
 class ClienteBase(BaseModel):
@@ -6,7 +6,11 @@ class ClienteBase(BaseModel):
     telefone:str
 
 class ClienteCreate(ClienteBase):
-    pass
+    senha: Optional[str] = Field(default=None, min_length=8)
+
+class ClienteLogin(BaseModel):
+    matricula: int
+    senha: str = Field(min_length=1)
 
 class ClienteUpdate(BaseModel):
     nome:Optional[str] = None

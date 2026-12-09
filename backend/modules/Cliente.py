@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Integer, Boolean, ForeignKey # type: ignore
+from sqlalchemy import Column, String, Integer # type: ignore
 from config.database import Base 
 
 class Cliente(Base):

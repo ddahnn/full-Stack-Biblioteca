@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session 
 from typing import List
 from config.database import get_db
-from schemas.cliente_schema import ClienteCreate, ClienteUpdate, ClienteResponse
+from schemas.cliente_schema import ClienteCreate, ClienteLogin, ClienteUpdate, ClienteResponse
 from services import cliente_services
 
 router = APIRouter(prefix="/cliente", tags=["Cliente"])
@@ -14,6 +14,10 @@ def cliente_home():
 @router.post("/criar")
 def criar_Cliente(cliente:ClienteCreate, db:Session = Depends(get_db)):
     return cliente_services.criar_Cliente(db, cliente)
+
+@router.post("/login")
+def login_cliente(credenciais:ClienteLogin, db:Session = Depends(get_db)):
+    return cliente_services.autenticar_cliente(db, credenciais)
 
 @router.get("/listar", response_model=List[ClienteResponse])
 def exibir_cliente(db:Session = Depends(get_db)):
