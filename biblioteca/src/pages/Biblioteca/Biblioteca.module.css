@@ -8,3 +8,9 @@
     justify-content: center;
     gap: 0.7rem;
 }
+.biblioteca { box-sizing: border-box; padding: 16px; }
+.biblioteca > input { width: min(100%, 400px); padding: 10px; margin-bottom: 20px; font: inherit; box-sizing: border-box; }
+.cardContainer { flex-wrap: wrap; margin: 16px 0; }
+.emprestimo { border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+.biblioteca button { padding: 8px 12px; margin-top: 10px; cursor: pointer; font: inherit; }
+.biblioteca button:disabled { cursor: default; opacity: .6; }
