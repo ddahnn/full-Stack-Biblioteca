@@ -21,3 +21,6 @@ nav li:last-child {
     color: #08060d;
     text-decoration: none;
 }
+
+nav ul { flex-wrap: wrap; }
+nav form { display: flex; gap: 4px; flex-wrap: wrap; }
