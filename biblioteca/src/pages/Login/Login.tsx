@@ -2,14 +2,8 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import styles from "./Login.module.css";
 
-const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
-
-type ApiResult = {
-  detail?: string;
-  matricula?: number;
-  mensagem?: string;
-  cliente?: { matricula: number; nome: string };
-};
+import { bibliotecaApi } from '../../services/api';
+import { entrar } from '../../services/sessao';
 
 export default function Login() {
   const [modoCadastro, setModoCadastro] = useState(false);
@@ -28,25 +22,8 @@ export default function Login() {
     setCarregando(true);
 
     try {
-      const resposta = await fetch(
-        `${API_URL}/cliente/${modoCadastro ? "criar" : "login"}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(
-            modoCadastro
-              ? { nome, telefone, senha }
-              : { matricula: Number(matricula), senha },
-          ),
-        },
-      );
-      const resultado: ApiResult = await resposta.json();
-
-      if (!resposta.ok) {
-        throw new Error(resultado.detail ?? "Não foi possível concluir a solicitação.");
-      }
-
       if (modoCadastro) {
+        const resultado = await bibliotecaApi.cadastro({ nome: nome.trim(), telefone: telefone.trim(), senha });
         if (!resultado.matricula) {
           throw new Error("A API não retornou a matrícula do cliente cadastrado.");
         }
@@ -55,15 +32,13 @@ export default function Login() {
         setMensagem(`Cadastro realizado. Sua matrícula é ${resultado.matricula}. Entre com sua senha.`);
         setSenha("");
       } else {
-        setMensagem(`Bem-vindo(a), ${resultado.cliente?.nome ?? "cliente"}!`);
+        const resultado = await bibliotecaApi.login({ matricula: Number(matricula), senha });
+        entrar(resultado.cliente);
+        window.location.assign("/biblioteca");
       }
     } catch (error: unknown) {
       setErro(
-        error instanceof TypeError
-          ? `Não foi possível conectar à API em ${API_URL}. Confira se o backend está em execução.`
-          : error instanceof Error
-            ? error.message
-            : "Ocorreu um erro inesperado ao conectar com a API.",
+        error instanceof Error ? error.message : "Ocorreu um erro inesperado.",
       );
     } finally {
       setCarregando(false);
@@ -87,6 +62,7 @@ export default function Login() {
               id="nome"
               name="nome"
               autoComplete="name"
+              maxLength={50}
               value={nome}
               onChange={(event) => setNome(event.target.value)}
               required
@@ -97,6 +73,7 @@ export default function Login() {
               name="telefone"
               type="tel"
               autoComplete="tel"
+              maxLength={11}
               value={telefone}
               onChange={(event) => setTelefone(event.target.value)}
               required
@@ -110,6 +87,7 @@ export default function Login() {
               name="matricula"
               type="number"
               min="1"
+              step="1"
               value={matricula}
               onChange={(event) => setMatricula(event.target.value)}
               autoComplete="username"
@@ -142,6 +120,7 @@ export default function Login() {
         <button
           className={styles.alternar}
           type="button"
+          disabled={carregando}
           onClick={() => {
             setModoCadastro(!modoCadastro);
             setErro("");
