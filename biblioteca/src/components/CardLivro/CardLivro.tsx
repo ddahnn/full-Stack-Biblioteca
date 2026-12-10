@@ -1,28 +1,23 @@
 import styles from "./CardLivro.module.css";
+import type { Livro } from "../../services/api";
 
 interface CardLivroProps {
-  titulo: string;
+  livro: Livro;
   autor: string;
-  ano?: number;
-  capa?: string;
-  isbn: string;
-  descricao?: string;
-  imagem?: string;
+  onRetirar: () => void;
+  ocupado: boolean;
 }
 
-function CardLivro(props: CardLivroProps) {
-  const imagem = props.capa ?? props.imagem;
-
+export default function CardLivro({ livro, autor, onRetirar, ocupado }: CardLivroProps) {
   return (
     <div className={styles.card}>
-      {imagem && <img src={imagem} alt={`Capa do livro ${props.titulo}`} />}
-      <h2>{props.titulo}</h2>
-      <p>Autor: {props.autor}</p>
-      {props.ano !== undefined && <p>Ano: {props.ano}</p>}
-      {props.descricao && <p>{props.descricao}</p>}
-      <p>ISBN: {props.isbn}</p>
+      <h2>{livro.titulo}</h2>
+      <p>Autor: {autor}</p>
+      <p>Ano: {livro.ano_publicacao}</p>
+      <p>Editora: {livro.editora}</p>
+      <p>ISBN: {livro.isbn}</p>
+      <p>{livro.disponivel ? 'Disponível' : 'Indisponível'}</p>
+      <button disabled={!livro.disponivel || ocupado} onClick={onRetirar}>Retirar livro</button>
     </div>
   );
 }
-
-export default CardLivro;
